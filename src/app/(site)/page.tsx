@@ -21,7 +21,7 @@ export default async function Home() {
           {s.announcementLink ? <a href={s.announcementLink}>{s.announcement}</a> : s.announcement}
         </div>
       )}
-      <Nav />
+      <Nav logoUrl={s.logoUrl} />
 
       <main id="top">
         <section

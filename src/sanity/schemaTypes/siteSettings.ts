@@ -14,6 +14,8 @@ export const siteSettings = defineType({
       description: "Short message at the very top of the site. Leave empty to hide it." }),
     defineField({ name: "announcementLink", title: "Announcement link (optional)", type: "url", group: "home",
       validation: (r) => r.uri({ allowRelative: true }) }),
+    defineField({ name: "logo", title: "Church logo", type: "image", group: "home",
+      description: "Shown in the top bar. A wide PNG with a transparent background works best." }),
     defineField({ name: "heroTitle", title: "Main headline", type: "string", group: "home", validation: (r) => r.required() }),
     defineField({ name: "heroText", title: "Text under the headline", type: "text", rows: 3, group: "home" }),
     defineField({ name: "heroImage", title: "Background photo", type: "image", group: "home", options: { hotspot: true } }),

@@ -10,14 +10,14 @@ const LINKS = [
   ["Visit", "#visit"],
 ];
 
-export function Nav() {
+export function Nav({ logoUrl }: { logoUrl?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <header>
       <div className="wrap nav">
         <a className="brand" href="#top">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://static.wixstatic.com/media/9f328f_6e7e4a34a0f148a480e128062f112f5b~mv2.png" alt="Rock of the Nations Church logo" />
+          {logoUrl && <img src={logoUrl} alt="Rock of the Nations Church logo" />}
           <span>Rock of the Nations</span>
         </a>
         <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
