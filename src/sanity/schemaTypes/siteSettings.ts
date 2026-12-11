@@ -1,0 +1,35 @@
+import { defineField, defineType } from "sanity";
+
+export const siteSettings = defineType({
+  name: "siteSettings",
+  title: "Homepage & church info",
+  type: "document",
+  groups: [
+    { name: "home", title: "Homepage", default: true },
+    { name: "about", title: "About" },
+    { name: "contact", title: "Contact & links" },
+  ],
+  fields: [
+    defineField({ name: "announcement", title: "Announcement banner", type: "string", group: "home",
+      description: "Short message at the very top of the site. Leave empty to hide it." }),
+    defineField({ name: "announcementLink", title: "Announcement link (optional)", type: "url", group: "home",
+      validation: (r) => r.uri({ allowRelative: true }) }),
+    defineField({ name: "heroTitle", title: "Main headline", type: "string", group: "home", validation: (r) => r.required() }),
+    defineField({ name: "heroText", title: "Text under the headline", type: "text", rows: 3, group: "home" }),
+    defineField({ name: "heroImage", title: "Background photo", type: "image", group: "home", options: { hotspot: true } }),
+    defineField({ name: "aboutTitle", title: "Welcome heading", type: "string", group: "about" }),
+    defineField({ name: "aboutText", title: "Welcome text", type: "array", of: [{ type: "block" }], group: "about" }),
+    defineField({ name: "mission", title: "Our mission", type: "text", rows: 3, group: "about" }),
+    defineField({ name: "vision", title: "Our vision", type: "text", rows: 3, group: "about" }),
+    defineField({ name: "beliefs", title: "What we believe", type: "text", rows: 3, group: "about" }),
+    defineField({ name: "pastorSearchNote", title: "Leadership note (optional)", type: "string", group: "about" }),
+    defineField({ name: "address", title: "Address", type: "string", group: "contact" }),
+    defineField({ name: "phone", title: "Phone", type: "string", group: "contact" }),
+    defineField({ name: "email", title: "Email", type: "string", group: "contact" }),
+    defineField({ name: "giveUrl", title: "Online giving link", type: "url", group: "contact" }),
+    defineField({ name: "youtube", title: "YouTube link", type: "url", group: "contact" }),
+    defineField({ name: "facebook", title: "Facebook link", type: "url", group: "contact" }),
+    defineField({ name: "instagram", title: "Instagram link", type: "url", group: "contact" }),
+  ],
+  preview: { prepare: () => ({ title: "Homepage & church info" }) },
+});
